@@ -305,12 +305,12 @@ language plpgsql
 as $$
 begin 
 	if TG_OP = 'INSERT' then 
-	       insert into sokomart.order_status_history(order_id,old_status,new_status)
+	       insert into order_status_history(order_id,old_status,new_status)
 	        values (new.order_id,null,new.order_status);
-   insert into sokomart.audit_logs(table_name,record_id,action,old_data,new_data)
+   insert into audit_logs(table_name,record_id,action,old_data,new_data)
          values('orders',new.order_id,'INSERT',null,jsonb_build_object('order_status',new.order_status));
 elsif TG_OP = 'UPDATE' and old.order_status is distinct from new.order_status then 
-    insert into sokomart.order_status_history (order_id,old_status,new_status)
+    insert into order_status_history (order_id,old_status,new_status)
     values (new.order_id,old.order_status,new.order_status);
 insert into sokomart.audit_logs(table_name,record_id,action,old_data,new_data)
    values ('orders',new.order_id,'UPDATE', jsonb_build_object('order_status',old.order_status),
